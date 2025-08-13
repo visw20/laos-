@@ -30940,21 +30940,21 @@ def render_phase_2():
         with col2:
             pass  # Empty middle column for spacing
         
-        with col3:
-            if st.button("📥 Export Analysis"):
-                steepv_export = {
-                    "project_name": st.session_state.project_data.get('project_name', ''),
-                    "domain": st.session_state.project_data.get('final_domain', ''),
-                    "steepv_analysis": st.session_state.editable_steepv,
-                    "export_timestamp": datetime.now().isoformat()
-                }
+        # with col3:
+        #     if st.button("📥 Export Analysis"):
+        #         steepv_export = {
+        #             "project_name": st.session_state.project_data.get('project_name', ''),
+        #             "domain": st.session_state.project_data.get('final_domain', ''),
+        #             "steepv_analysis": st.session_state.editable_steepv,
+        #             "export_timestamp": datetime.now().isoformat()
+        #         }
                 
-                st.download_button(
-                    label="Download STEEPV Analysis",
-                    data=json.dumps(steepv_export, indent=2),
-                    file_name=f"steepv_analysis_{datetime.now().strftime('%Y%m%d_%H%M%S')}.json",
-                    mime="application/json"
-                )
+        #         st.download_button(
+        #             label="Download STEEPV Analysis",
+        #             data=json.dumps(steepv_export, indent=2),
+        #             file_name=f"steepv_analysis_{datetime.now().strftime('%Y%m%d_%H%M%S')}.json",
+        #             mime="application/json"
+        #         )
         
         st.markdown("---")
         
@@ -34379,4 +34379,5 @@ if __name__ == "__main__":
 
 # # Run the main function
 # if __name__ == "__main__":
+
 #     main()
